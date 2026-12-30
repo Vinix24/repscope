@@ -1,0 +1,47 @@
+{
+  "id": "romanian_deadlift",
+  "name": {
+    "en": "Romanian deadlift",
+    "nl": "Roemeense deadlift"
+  },
+  "signal": "hip_angle",
+  "views": [
+    "side"
+  ],
+  "order": [
+    "lower",
+    "bottom",
+    "lift",
+    "top"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 140,
+    "min_rom_deg": 30,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "knee_bend",
+      "metric": "knee_at_min",
+      "view": "side",
+      "unit": "deg",
+      "limit": [125, null],
+      "margin": 10,
+      "source": "ironm formcheck.js / squatty",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

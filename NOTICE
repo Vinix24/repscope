@@ -1,0 +1,67 @@
+repscope
+Copyright (C) 2026 Vincent van Deth / VNX Digital
+Licensed under the GNU Affero General Public License, version 3 only.
+A commercial license is available, see LICENSE-COMMERCIAL.md.
+
+The parts below come from or build on other projects and keep their own
+license. The full Apache-2.0 text is in LICENSES/Apache-2.0.txt.
+
+ironm (thetahealth), Apache-2.0
+Copyright (c) 2026 The iron-m authors
+Some thresholds and measurement ideas are adapted from web/formcheck.js.
+The measurement and reporting implementations here are independent.
+
+MediaPipe Pose Landmarker Full (Google / The MediaPipe Authors), Apache-2.0
+The optional model and the MediaPipe runtime are distributed separately.
+https://developers.google.com/mediapipe/solutions/vision/pose_landmarker
+
+formcoach (David Kaminsky), MIT
+One Euro smoothing, camera view thresholds, rep hysteresis and synthetic
+sequences are adapted for Python, timestamped offline analysis and both
+directions of motion.
+MIT License
+
+Copyright (c) 2026 David Kaminsky (dkaminsky100-coder)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+yakupzengin (Yakup Zengin), MIT
+The per-exercise YAML design and selected limits are adapted from the
+exercise definitions. This project uses its own rule evaluator.
+MIT License
+
+Copyright (c) 2024 Yakup Zengin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

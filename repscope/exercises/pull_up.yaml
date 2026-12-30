@@ -1,0 +1,37 @@
+{
+  "id": "pull_up",
+  "name": {
+    "en": "Pull-up",
+    "nl": "Optrekken"
+  },
+  "signal": "elbow_angle",
+  "views": [
+    "side",
+    "front"
+  ],
+  "order": [
+    "lift",
+    "top",
+    "lower",
+    "bottom"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 135,
+    "min_rom_deg": 35,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

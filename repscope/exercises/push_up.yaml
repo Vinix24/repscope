@@ -1,0 +1,58 @@
+{
+  "id": "push_up",
+  "name": {
+    "en": "Push-up",
+    "nl": "Opdrukken"
+  },
+  "signal": "elbow_angle",
+  "views": [
+    "side"
+  ],
+  "order": [
+    "lower",
+    "bottom",
+    "lift",
+    "top"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 135,
+    "min_rom_deg": 35,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "push_depth",
+      "metric": "signal_min",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 90],
+      "margin": 10,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "alignment",
+      "metric": "body_bend",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 15],
+      "margin": 5,
+      "source": "ironm formcheck.js / sag (both directions)",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

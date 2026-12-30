@@ -1,0 +1,409 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "repscope/analyse/1",
+  "title": "repscope/analyse/1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "repscope/analyse/1"
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "const": "repscope"
+        },
+        "version": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "model_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "model",
+        "model_sha256"
+      ]
+    },
+    "video": {
+      "type": "object",
+      "properties": {
+        "fps": {"type": "number", "exclusiveMinimum": 0},
+        "frames": {"type": "integer", "minimum": 1},
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        }
+      },
+      "required": [
+        "fps",
+        "frames",
+        "duration_s",
+        "width",
+        "height",
+        "rotation"
+      ]
+    },
+    "exercise": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "view": {
+          "enum": [
+            "side",
+            "front",
+            "unknown"
+          ]
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "unknown"
+          ]
+        },
+        "view_detected": {
+          "enum": [
+            "side",
+            "front",
+            "unknown"
+          ]
+        },
+        "signal_space": {"enum": ["image", "world"]},
+        "timing": {"enum": ["pose", "plate"]}
+      },
+      "required": [
+        "id",
+        "view",
+        "side",
+        "view_detected"
+      ]
+    },
+    "bar": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "properties": {
+            "plate_cm": {"type": "number", "exclusiveMinimum": 0},
+            "found_ratio": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "required": [
+            "plate_cm",
+            "found_ratio"
+          ]
+        }
+      ]
+    },
+    "scale": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "properties": {
+            "height_cm": {"type": "number", "exclusiveMinimum": 0},
+            "cm_per_px": {"type": "number", "exclusiveMinimum": 0}
+          },
+          "required": [
+            "height_cm",
+            "cm_per_px"
+          ]
+        }
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "tracked_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "people_max": {"type": "integer", "minimum": 0},
+        "warnings": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      },
+      "required": [
+        "tracked_ratio",
+        "people_max",
+        "warnings"
+      ]
+    },
+    "reps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rep"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "reps": {"type": "integer", "minimum": 0},
+        "phases_median_s": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/durations"
+            },
+            {"type": "object", "maxProperties": 0}
+          ]
+        },
+        "good": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check": {"type": "string", "minLength": 1},
+              "reps": {
+                "type": "array",
+                "items": {"type": "integer", "minimum": 1},
+                "minItems": 1
+              },
+              "at_s": {
+                "type": "array",
+                "items": {"type": "number", "minimum": 0},
+                "minItems": 1
+              },
+              "value": {"type": "number"},
+              "aim": {"type": "string", "minLength": 1},
+              "values": {
+                "type": "array",
+                "items": {"type": "number"}
+              },
+              "unit": {"type": "string"}
+            },
+            "required": [
+              "check",
+              "reps",
+              "at_s"
+            ]
+          }
+        },
+        "improve": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check": {"type": "string", "minLength": 1},
+              "reps": {
+                "type": "array",
+                "items": {"type": "integer", "minimum": 1},
+                "minItems": 1
+              },
+              "at_s": {
+                "type": "array",
+                "items": {"type": "number", "minimum": 0},
+                "minItems": 1
+              },
+              "value": {"type": "number"},
+              "aim": {"type": "string", "minLength": 1},
+              "values": {
+                "type": "array",
+                "items": {"type": "number"}
+              },
+              "unit": {"type": "string"}
+            },
+            "required": [
+              "check",
+              "reps",
+              "at_s",
+              "value",
+              "aim"
+            ]
+          }
+        }
+      },
+      "required": [
+        "reps",
+        "phases_median_s",
+        "good",
+        "improve"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "tool",
+    "video",
+    "exercise",
+    "scale",
+    "quality",
+    "reps",
+    "summary"
+  ],
+  "$defs": {
+    "durations": {
+      "type": "object",
+      "properties": {
+        "lift": {"type": "number", "minimum": 0},
+        "top": {"type": "number", "minimum": 0},
+        "lower": {"type": "number", "minimum": 0},
+        "bottom": {"type": "number", "minimum": 0}
+      },
+      "required": [
+        "lift",
+        "top",
+        "lower",
+        "bottom"
+      ]
+    },
+    "rep": {
+      "type": "object",
+      "properties": {
+        "n": {"type": "integer", "minimum": 1},
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "minimum": 0},
+        "order": {
+          "enum": [
+            [
+              "lift",
+              "top",
+              "lower",
+              "bottom"
+            ],
+            [
+              "lower",
+              "bottom",
+              "lift",
+              "top"
+            ]
+          ]
+        },
+        "phases_s": {
+          "$ref": "#/$defs/durations"
+        },
+        "rom": {
+          "type": "object",
+          "properties": {
+            "signal": {"type": "string", "minLength": 1},
+            "min_deg": {
+              "type": ["number", "null"],
+              "minimum": -180,
+              "maximum": 180
+            },
+            "max_deg": {
+              "type": ["number", "null"],
+              "minimum": 0,
+              "maximum": 180
+            }
+          },
+          "required": [
+            "signal",
+            "min_deg",
+            "max_deg"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        "bar": {
+          "type": "object",
+          "properties": {
+            "travel_cm": {"type": "number", "minimum": 0},
+            "lift_m_s": {"type": "number", "minimum": 0}
+          },
+          "required": [
+            "travel_cm",
+            "lift_m_s"
+          ]
+        },
+        "cut": {"enum": ["lift", "lower"]}
+      },
+      "required": [
+        "n",
+        "start_s",
+        "end_s",
+        "order",
+        "phases_s",
+        "rom",
+        "checks"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {"type": "string", "minLength": 1},
+        "limit": {"type": "string", "minLength": 1},
+        "status": {
+          "enum": [
+            "ok",
+            "close",
+            "outside",
+            "not_measured"
+          ]
+        },
+        "at_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "source": {"type": "string", "minLength": 1},
+        "kind": {
+          "const": "rule_of_thumb"
+        },
+        "metric": {"type": "string", "minLength": 1},
+        "margin": {"type": "number", "minimum": 0},
+        "margin_source": {"type": "string", "minLength": 1}
+      },
+      "required": [
+        "id",
+        "value",
+        "unit",
+        "limit",
+        "status",
+        "at_s",
+        "reason"
+      ],
+      "if": {
+        "properties": {
+          "status": {
+            "const": "not_measured"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {"type": "null"},
+          "at_s": {"type": "null"},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {"type": "number"},
+          "at_s": {"type": "number", "minimum": 0},
+          "reason": {"type": "null"}
+        }
+      }
+    }
+  }
+}

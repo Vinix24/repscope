@@ -1,0 +1,92 @@
+{
+  "id": "dumbbell_curl",
+  "name": {
+    "en": "Dumbbell curl",
+    "nl": "Dumbbell curl"
+  },
+  "signal": "elbow_angle",
+  "views": [
+    "side",
+    "front"
+  ],
+  "order": [
+    "lift",
+    "top",
+    "lower",
+    "bottom"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 120,
+    "min_rom_deg": 40,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "extension",
+      "metric": "extension_at_bottom",
+      "view": "side",
+      "unit": "deg",
+      "limit": [150, null],
+      "margin": 10,
+      "source": "yakupzengin / bicep_curl.yaml",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "flexion",
+      "metric": "signal_min",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 50],
+      "margin": 10,
+      "source": "yakupzengin / bicep_curl.yaml",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "elbow_drift",
+      "metric": "elbow_offset",
+      "view": "side",
+      "unit": "% upper arm",
+      "limit": [null, 20],
+      "margin": 10,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "trunk_swing",
+      "metric": "trunk_span",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 30],
+      "margin": 5,
+      "source": "ironm formcheck.js / swing (absolute)",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "shoulder_low",
+      "metric": "ear_gap",
+      "view": "any",
+      "unit": "%",
+      "limit": [80, null],
+      "margin": 10,
+      "source": "ironm formcheck.js / shrug (adapted)",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

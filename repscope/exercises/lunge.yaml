@@ -1,0 +1,47 @@
+{
+  "id": "lunge",
+  "name": {
+    "en": "Lunge",
+    "nl": "Uitvalspas"
+  },
+  "signal": "knee_angle",
+  "views": [
+    "side"
+  ],
+  "order": [
+    "lower",
+    "bottom",
+    "lift",
+    "top"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 140,
+    "min_rom_deg": 35,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "lunge_depth",
+      "metric": "signal_min",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 100],
+      "margin": 10,
+      "source": "yakupzengin / lunge.yaml",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

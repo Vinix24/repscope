@@ -1,0 +1,59 @@
+{
+  "id": "lateral_raise",
+  "name": {
+    "en": "Lateral raise",
+    "nl": "Zijwaarts heffen"
+  },
+  "signal": "shoulder_angle",
+  "signed": true,
+  "views": [
+    "front"
+  ],
+  "order": [
+    "lift",
+    "top",
+    "lower",
+    "bottom"
+  ],
+  "motion": {
+    "direction": 1,
+    "rest_deg": 35,
+    "min_rom_deg": 35,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "raise_height",
+      "metric": "signal_max",
+      "view": "front",
+      "unit": "deg",
+      "limit": [80, 100],
+      "margin": 10,
+      "source": "yakupzengin / lateral_raise.yaml",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "shoulder_low",
+      "metric": "ear_gap",
+      "view": "front",
+      "unit": "%",
+      "limit": [80, null],
+      "margin": 10,
+      "source": "ironm formcheck.js / shrug (adapted)",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

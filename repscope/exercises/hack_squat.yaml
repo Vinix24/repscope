@@ -1,0 +1,26 @@
+{
+  "id": "hack_squat",
+  "name": {
+    "en": "Hack squat",
+    "nl": "Hack squat"
+  },
+  "signal": "knee_angle",
+  "views": [
+    "side"
+  ],
+  "order": [
+    "lower",
+    "bottom",
+    "lift",
+    "top"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 135,
+    "min_rom_deg": 30,
+    "source": "repscope 0.1"
+  },
+  "machine": true,
+  "unmeasurable": "All form checks. Only timing and projected range of motion are supported.",
+  "checks": []
+}

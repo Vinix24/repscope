@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repscope"
+version = "0.1.0"
+description = "Film a set, get the tempo and range of motion of every rep. Runs on your own computer."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "LICENSE-COMMERCIAL.md", "LICENSES/*", "NOTICE"]
+authors = [{ name = "Vincent van Deth" }]
+keywords = ["pose estimation", "mediapipe", "strength training", "tempo", "rep counter", "range of motion", "video analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = ["mediapipe>=0.10.14", "numpy>=1.26", "opencv-contrib-python", "Pillow>=10.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema>=4.18"]
+
+[project.urls]
+Homepage = "https://github.com/Vinix24/repscope"
+Issues = "https://github.com/Vinix24/repscope/issues"
+
+[project.scripts]
+repscope = "repscope.cli:main"
+
+[tool.setuptools]
+packages = ["repscope"]
+
+[tool.setuptools.package-data]
+repscope = ["exercises/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

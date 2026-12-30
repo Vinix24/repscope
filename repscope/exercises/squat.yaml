@@ -1,0 +1,71 @@
+{
+  "id": "squat",
+  "name": {
+    "en": "Squat",
+    "nl": "Squat"
+  },
+  "signal": "knee_angle",
+  "barbell": true,
+  "views": [
+    "side",
+    "front"
+  ],
+  "order": [
+    "lower",
+    "bottom",
+    "lift",
+    "top"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 140,
+    "min_rom_deg": 35,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "depth",
+      "metric": "signal_min",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 90],
+      "margin": 10,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "trunk",
+      "metric": "trunk_at_min",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 50],
+      "margin": 5,
+      "source": "ironm formcheck.js / lean",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "knees_in",
+      "metric": "knee_spacing",
+      "view": "front",
+      "unit": "ratio",
+      "limit": [0.95, null],
+      "margin": 0.1,
+      "source": "ironm formcheck.js / valgus (adapted)",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

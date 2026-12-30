@@ -1,0 +1,58 @@
+{
+  "id": "one_arm_dumbbell_row",
+  "name": {
+    "en": "One-arm dumbbell row",
+    "nl": "Eenarmig roeien"
+  },
+  "signal": "elbow_angle",
+  "views": [
+    "side"
+  ],
+  "order": [
+    "lift",
+    "top",
+    "lower",
+    "bottom"
+  ],
+  "motion": {
+    "direction": -1,
+    "rest_deg": 135,
+    "min_rom_deg": 35,
+    "source": "repscope 0.1"
+  },
+  "checks": [
+    {
+      "id": "row_top",
+      "metric": "signal_min",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 100],
+      "margin": 10,
+      "source": "ironm formcheck.js / rowShort",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "trunk_swing",
+      "metric": "trunk_span",
+      "view": "side",
+      "unit": "deg",
+      "limit": [null, 15],
+      "margin": 5,
+      "source": "ironm formcheck.js / torsoRise",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    },
+    {
+      "id": "lower_tempo",
+      "metric": "lower_s",
+      "view": "any",
+      "unit": "s",
+      "limit": [2, 3],
+      "margin": 0.5,
+      "source": "repscope 0.1",
+      "margin_source": "repscope 0.1",
+      "kind": "rule_of_thumb"
+    }
+  ]
+}

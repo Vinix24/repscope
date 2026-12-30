@@ -1,0 +1,26 @@
+{
+  "id": "chest_press",
+  "name": {
+    "en": "Chest press",
+    "nl": "Chest press"
+  },
+  "signal": "elbow_angle",
+  "views": [
+    "side"
+  ],
+  "order": [
+    "lift",
+    "top",
+    "lower",
+    "bottom"
+  ],
+  "motion": {
+    "direction": 1,
+    "rest_deg": 125,
+    "min_rom_deg": 30,
+    "source": "repscope 0.1"
+  },
+  "machine": true,
+  "unmeasurable": "All form checks. Only timing and projected range of motion are supported.",
+  "checks": []
+}
